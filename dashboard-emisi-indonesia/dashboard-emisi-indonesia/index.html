@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Emisi CO₂ Indonesia</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Georgia,serif;background:linear-gradient(180deg,#f9a8c9,#ffffff) fixed;min-height:100vh;color:#4a1430;padding:16px}
+.wrap{max-width:900px;margin:auto}
+header{text-align:center;margin-bottom:16px}
+select{font:inherit;margin-top:8px;padding:4px 10px}
+section{background:#fff;color:#1e2b22;border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:1.05rem;margin-bottom:8px}
+.kanvas{position:relative;height:320px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>Emisi CO₂ Indonesia 2000–2024</h1><label>Tahun untuk bar dan pie <select id="tahun"></select></label></header>
+<section><h2>Tren total emisi CO₂</h2><div class="kanvas"><canvas id="line"></canvas></div></section>
+<section><h2>Emisi per sumber</h2><div class="kanvas"><canvas id="bar"></canvas></div></section>
+<section><h2>Proporsi sumber emisi</h2><div class="kanvas"><canvas id="pie"></canvas></div></section>
+<p>Sumber: <a style="color:#a3195b" href="https://github.com/owid/co2-data">Our World in Data, co2-data</a></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script>
+const nama = ['Batu bara','Minyak','Gas','Semen','Pembakaran gas suar'];
+const warna = ['#343a40','#c0504d','#e08e2b','#8a99a8','#3a8f5c'];
+const pilih = document.getElementById('tahun');
+const sumbu = x => ({x: {title: {display: true, text: x}}, y: {beginAtZero: true, title: {display: true, text: 'Juta ton CO₂'}}});
+const buat = (id, type, labels, datasets, scales) =>
+  new Chart(document.getElementById(id), {type, data: {labels, datasets}, options: {responsive: true, maintainAspectRatio: false, scales}});
+buat('line', 'line', DATA.tahun, [{label: 'Total emisi (juta ton)', data: DATA.total, borderColor: '#3a8f5c', backgroundColor: '#3a8f5c'}], sumbu('Tahun'));
+const bar = buat('bar', 'bar', nama, [{label: 'Emisi (juta ton)', backgroundColor: warna}], sumbu('Sumber'));
+const pie = buat('pie', 'pie', nama, [{backgroundColor: warna}]);
+function perbarui() {
+  const nilai = DATA.sumber[DATA.tahun.indexOf(Number(pilih.value))];
+  [bar, pie].forEach(c => { c.data.datasets[0].data = nilai; c.update(); });
+}
+[...DATA.tahun].reverse().forEach(t => pilih.add(new Option(t, t)));
+pilih.addEventListener('change', perbarui);
+perbarui();
+</script>
+</body>
+</html>
