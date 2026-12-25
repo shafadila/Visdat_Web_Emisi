@@ -1,12 +1,49 @@
 # Dashboard Emisi CO₂ Indonesia 2000–2024
 
-**Tujuan:** menampilkan perkembangan emisi CO₂ Indonesia dan sumbernya.
+## Tujuan
+Dashboard ini bertujuan untuk menyajikan informasi 
+mengenai perkembangan emisi CO₂ di Indonesia serta 
+kontribusi setiap sumber emisi secara informatif, 
+interaktif, dan mudah dipahami.
 
-**Dataset:** [Our World in Data, co2-data](https://github.com/owid/co2-data). Emisi CO₂ tahunan Indonesia dari bahan bakar fosil dan industri (tidak termasuk perubahan lahan), dalam juta ton.
+## Dataset
+Dataset diperoleh dari Our World in Data (OWID) 
+CO₂ Data.
 
-**Visualisasi**
-- Line chart: tren total emisi per tahun.
-- Bar chart: perbandingan emisi tiap sumber pada tahun terpilih.
-- Pie chart: proporsi sumber emisi pada tahun terpilih.
+Sumber: https://github.com/owid/co2-data
 
-**Link deployment:** (isi link Vercel)
+Data yang digunakan mencakup emisi CO₂ tahunan 
+Indonesia periode 2000–2024 yang berasal dari 
+bahan bakar fosil dan aktivitas industri, tanpa 
+memperhitungkan perubahan penggunaan lahan, 
+dalam satuan juta ton.
+
+## Visualisasi
+
+- **Line Chart:** Menampilkan tren total emisi CO₂ 
+  Indonesia selama periode 2000–2024.
+
+- **Bar Chart:** Membandingkan jumlah emisi CO₂ 
+  berdasarkan sumber emisi pada tahun yang dipilih.
+
+- **Pie Chart:** Menampilkan proporsi kontribusi 
+  masing-masing sumber emisi pada tahun yang dipilih.
+
+## Fitur
+- Filter tahun 2000–2024.
+- Visualisasi data interaktif.
+- Tampilan responsif pada desktop dan smartphone.
+
+## Teknologi
+- HTML
+- CSS
+- JavaScript
+- Chart.js
+- GitHub
+- Vercel
+
+## Link Deployment
+https://visdatwebemisi.vercel.app/
+
+## Tampilan Dashboard
+![Tampilan Dashboard](<webemisi.png>)
